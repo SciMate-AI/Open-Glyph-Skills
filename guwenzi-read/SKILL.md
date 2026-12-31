@@ -53,7 +53,7 @@ guwenzi-tools agent review work/ocr/result.json --image scan.png --unit 16 --out
 
 需要 DINO 时，先复用已有的裁片资产。只有需要补裁、有合适的框且原图资产与坐标可用时才会生成 `crops.json`。核对后执行 `batch crop`，再把结果交给 `agent review --crop-results`。有 `search.json` 才提交 `batch glyph_search`。本地 PNG 没有远端资产编号。完整命令见[批量裁切与回填](../guwenzi-remote/references/atomic-cli.md)，也可读 `guwenzi-tools agent guide atomic-cli --plain`。
 
-比较原字和候选的关键部件、位置、连接与残损，再看上下文和同页用例。DINO 分数只决定先看哪张图。确有依据且需绑定时才用同一次检索的 `search_id` 和 `candidate_id` 调 `glyph_select`。IDS 多拆一层可能仍然正确，分别判断构形和读法。分不清就保留原形与分歧。
+比较原字和候选的关键部件、位置、连接与残损，再看上下文和同页用例。DINO 分数只决定先看哪张图。确有依据且需绑定时才用同一次检索的 `search_id` 和 `candidate_id` 调 `glyph_select`。IDS 多拆一层可能仍然正确，分别判断构形和读法。分不清就保留原形与分歧。需要核查某字的历代考释意见、上古声韵与书目时，可调用 `guwenzi-tools lexicon head "<字或IDS>" --plain` 或 `guwenzi-tools lexicon search "<关键词>"`（或在网页 `/ocr/` 选中字位后点「查考释文献 ↗」）。
 
 交付修订稿，写明关键改字的出处、原读、改读、依据及未定项。引文交给 `guwenzi-write`，组字与试排见 `guwenzi-compose`。写回已有文档时用 `transcribe`，每个 part 只填一个非空的 `text`、`binding_id`、`glyph_code` 或 `asset_id`。
 

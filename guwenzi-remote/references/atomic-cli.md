@@ -102,6 +102,31 @@ guwenzi-tools review-ui work/ocr/result.json --image scan.png --workspace work/r
 
 导出的 `reviewed_result.json` 与 `text.txt` 可直接作为下方排印命令的输入，同时导出按新字框重裁的 `crops/*.png`、`box_manifest.json` 和 `crops.json`。
 
+## 字头考释索引检索（`lexicon`）
+
+查询古文字字头的上古声韵（56 韵部 / 332 声母）、多读记录、历代考释文献、按语及 BibTeX（简繁互通、FTS5 全文检索；需已运行 `guwenzi-tools login`，加 `--plain` 可输出人类可读文本）：
+
+```sh
+# 统一检索（字头 + 文献，简繁互通）
+guwenzi-tools lexicon search "簠" --plain
+guwenzi-tools lexicon search --rhyme "鱼" --initial "PA" --has-refs
+
+# 查看单字详档（支持字头编号、汉字或 IDS）
+guwenzi-tools lexicon head "簠" --plain
+guwenzi-tools lexicon head "⿱叕貝"
+guwenzi-tools lexicon head 802001
+
+# 检索考释文献或查看单篇完整 BibTeX 与被引字头
+guwenzi-tools lexicon lit "陈剑" --year-from 2018 --plain
+guwenzi-tools lexicon lit 1655328 --plain
+
+# 查看声韵表与索引状态
+guwenzi-tools lexicon phonology --rhymes-only --plain
+guwenzi-tools lexicon status
+```
+
+也可直接以同一 `Authorization: Bearer ogc_…` 凭据调用只读 REST API：`GET /api/lexicon/search/`、`/api/lexicon/heads/`、`/api/lexicon/heads/<id>/`、`/api/lexicon/literature/`、`/api/lexicon/literature/<id>/`、`/api/lexicon/phonology/`、`/api/lexicon/status/`。
+
 ## 排印
 
 直接预览 `guwenzi-tools typeset work/ocr/result.json --preview --output work/preview`，或使用[本地工作台](local-workbench.md)。`review.json` 和 `materials.json` 用于回查证据，排印请用正文、原始 OCR 回执或保存后的草稿。
